@@ -7,4 +7,5 @@ src/com/jarvis/ultimate/crypto/E2ESession.java
 src/com/jarvis/ultimate/AvatarRenderer.java
 src/com/jarvis/ultimate/TaskEngine.java
 src/com/jarvis/ultimate/TaskReceiver.java
+src/com/jarvis/ultimate/SettingsActivity.java
 build/gen/com/jarvis/ultimate/R.java

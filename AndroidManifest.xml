@@ -27,5 +27,5 @@
             </intent-filter>
         </activity>
         <receiver android:name=".TaskReceiver" android:exported="false" />
-    </application>
+        <activity android:name=".SettingsActivity" android:exported="false" />    </application>
 </manifest>

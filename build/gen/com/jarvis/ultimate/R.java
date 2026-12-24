@@ -24,9 +24,10 @@ public final class R {
     public static final int btnDevice=0x7f020002;
     public static final int btnMemory=0x7f020003;
     public static final int btnSecurity=0x7f020004;
-    public static final int btnTasks=0x7f020005;
-    public static final int btnVoice=0x7f020006;
-    public static final int container=0x7f020007;
+    public static final int btnSettings=0x7f020005;
+    public static final int btnTasks=0x7f020006;
+    public static final int btnVoice=0x7f020007;
+    public static final int container=0x7f020008;
   }
   public static final class layout {
     public static final int activity_main=0x7f030000;

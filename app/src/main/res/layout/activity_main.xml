@@ -28,8 +28,9 @@
             <Button android:id="@+id/btnMemory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Memory" android:textColor="@color/jarvis_text" />
             <Button android:id="@+id/btnTasks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tasks" android:textColor="@color/jarvis_text" />
             <Button android:id="@+id/btnSecurity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Security" android:textColor="@color/jarvis_text" />
-            <Button android:id="@+id/btnAvatar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Avatar" android:textColor="@color/jarvis_text" />        </LinearLayout>
-    </HorizontalScrollView>
+            <Button android:id="@+id/btnAvatar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Avatar" android:textColor="@color/jarvis_text" />
+            <Button android:id="@+id/btnSettings" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Settings" android:textColor="@color/jarvis_text" />
+        </LinearLayout>    </HorizontalScrollView>
 
     <FrameLayout
         android:id="@+id/container"

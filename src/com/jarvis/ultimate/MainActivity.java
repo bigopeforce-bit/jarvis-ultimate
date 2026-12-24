@@ -90,8 +90,9 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         findViewById(R.id.btnMemory).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showMemory();}});
         findViewById(R.id.btnTasks).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showTasks();}});
         findViewById(R.id.btnSecurity).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showSecurity();}});
-        findViewById(R.id.btnAvatar).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showAvatar();}});    }
-
+        findViewById(R.id.btnAvatar).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showAvatar();}});
+        findViewById(R.id.btnSettings).setOnClickListener(new View.OnClickListener(){public void onClick(View v){ startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }});
+    }
     private void addChat(String who, String msg) {
         TextView t = new TextView(this);
         t.setText(who + ": " + msg);

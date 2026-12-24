@@ -1,0 +1,5 @@
+src/com/jarvis/ultimate/MainActivity.java
+src/com/jarvis/ultimate/ai/AiClient.java
+src/com/jarvis/ultimate/crypto/CryptoManager.java
+src/com/jarvis/ultimate/AvatarRenderer.java
+build/gen/com/jarvis/ultimate/R.java

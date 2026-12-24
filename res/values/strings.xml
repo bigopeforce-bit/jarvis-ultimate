@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JARVIS Ultimate</string>
+    <string name="welcome">Welcome back, Sir.</string>
+    <string name="listening">Listening...</string>
+    <string name="send">Send</string>
+    <string name="voice">Voice</string>
+    <string name="chat_hint">Ask JARVIS anything...</string>
+</resources>

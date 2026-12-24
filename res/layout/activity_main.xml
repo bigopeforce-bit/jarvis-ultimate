@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/jarvis_bg">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="JARVIS ULTIMATE"
+        android:textColor="@color/jarvis_cyan"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:padding="16dp" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnChat" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Chat" android:textColor="@color/jarvis_text" />
+            <Button android:id="@+id/btnVoice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Voice" android:textColor="@color/jarvis_text" />
+            <Button android:id="@+id/btnDevice" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Device" android:textColor="@color/jarvis_text" />
+            <Button android:id="@+id/btnMemory" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Memory" android:textColor="@color/jarvis_text" />
+            <Button android:id="@+id/btnTasks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Tasks" android:textColor="@color/jarvis_text" />
+            <Button android:id="@+id/btnSecurity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Security" android:textColor="@color/jarvis_text" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

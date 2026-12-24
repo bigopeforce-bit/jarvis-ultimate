@@ -2,6 +2,7 @@ src/com/jarvis/ultimate/MainActivity.java
 src/com/jarvis/ultimate/ai/AiClient.java
 src/com/jarvis/ultimate/ai/OfflineAi.java
 src/com/jarvis/ultimate/ai/ModelManager.java
+src/com/jarvis/ultimate/ai/LlamaNative.java
 src/com/jarvis/ultimate/crypto/CryptoManager.java
 src/com/jarvis/ultimate/crypto/E2ESession.java
 src/com/jarvis/ultimate/AvatarRenderer.java

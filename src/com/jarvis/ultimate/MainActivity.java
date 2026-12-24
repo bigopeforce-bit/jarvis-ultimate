@@ -7,7 +7,7 @@ import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.widget.*;
-import java.util.*;
+import android.opengl.GLSurfaceView;import java.util.*;
 import com.jarvis.ultimate.ai.AiClient;
 import android.content.SharedPreferences;
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
@@ -86,7 +86,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         findViewById(R.id.btnMemory).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showMemory();}});
         findViewById(R.id.btnTasks).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showTasks();}});
         findViewById(R.id.btnSecurity).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showSecurity();}});
-    }
+        findViewById(R.id.btnAvatar).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showAvatar();}});    }
 
     private void addChat(String who, String msg) {
         TextView t = new TextView(this);
@@ -152,7 +152,13 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private void showSecurity() {
         Toast.makeText(this, "Security centre: all systems secure.", Toast.LENGTH_SHORT).show();
     }
-
+    private void showAvatar() {
+        FrameLayout container = findViewById(R.id.container);
+        container.removeAllViews();
+        GLSurfaceView gl = new GLSurfaceView(this);
+        gl.setRenderer(new AvatarRenderer());
+        container.addView(gl);
+    }
     @Override
     public void onInit(int status) {
         if (status == TextToSpeech.SUCCESS) {

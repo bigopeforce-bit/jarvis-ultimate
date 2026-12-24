@@ -9,7 +9,7 @@ import android.view.View;
 import android.widget.*;
 import android.opengl.GLSurfaceView;import java.util.*;
 import com.jarvis.ultimate.ai.AiClient;
-import android.content.SharedPreferences;
+import com.jarvis.ultimate.ai.OfflineAi;import android.content.SharedPreferences;
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
 
     private TextToSpeech tts;
@@ -18,7 +18,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
     private Button sendBtn;
     private LinearLayout chatLog;
     private AiClient ai = new AiClient();
-    private SharedPreferences prefs;
+    private OfflineAi offline = new OfflineAi();    private SharedPreferences prefs;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -26,7 +26,7 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         tts = new TextToSpeech(this, this);
         prefs = getSharedPreferences("jarvis", MODE_PRIVATE);
         ai.setApiKey(prefs.getString("apikey",""));
-        statusText = new TextView(this);
+        offline.setModelPath(prefs.getString("modelpath",""));        statusText = new TextView(this);
         statusText.setText("JARVIS online. How may I assist you, Sir?");
         statusText.setTextColor(0xFF00E5FF);
         statusText.setPadding(16,16,16,16);
@@ -70,10 +70,14 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                             List<String[]> hist = new ArrayList<String[]>();
                             hist.add(new String[]{"user", q});
                             reply = ai.chat(hist);
-                        } catch (Exception e){
-                            reply = respond(q) + " (offline: " + e.getMessage() + ")";
-                        }
-                        final String r = reply;
+                        } catch (Exception e1) {
+                            try {
+                                if (offline.isReady()) reply = offline.infer(q);
+                                else throw e1;
+                            } catch (Exception e2) {
+                                reply = respond(q) + " (no AI: " + e2.getMessage() + ")";
+                            }
+                        }                        final String r = reply;
                         runOnUiThread(new Runnable(){ public void run(){ addChat("JARVIS", r); speak(r); }});
                     }
                 }).start();

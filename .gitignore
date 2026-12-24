@@ -1,0 +1,11 @@
+build/
+.gradlew
+gradle/
+.local.properties
+*.iml
+.idea/
+*.apk
+*.dex
+classes/
+gen/
+.R.java

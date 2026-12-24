@@ -27,8 +27,8 @@ public class SettingsActivity extends Activity {
         // model list
         ModelManager mm = new ModelManager(this);
         LinearLayout models = new LinearLayout(this); models.setOrientation(LinearLayout.VERTICAL);
-        for(File f : mm.listModels()){
-            TextView t = new TextView(this); t.setText(f.getName() + " (" + (f.length()/1024/1024) + "MB)");
+        for(ModelManager.ModelInfo info : mm.listModels()){
+            TextView t = new TextView(this); t.setText(info.name + " (" + info.sizeMB() + ")");
             models.addView(t);
         }
 

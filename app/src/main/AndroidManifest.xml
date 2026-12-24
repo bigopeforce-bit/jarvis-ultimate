@@ -11,12 +11,15 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
     <application
         android:label="JARVIS Ultimate"
-        android:icon="@mipmap/ic_launcher"
         android:theme="@style/Theme.Jarvis"
-        android:allowBackup="true">
+        android:allowBackup="true"
+        android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -25,5 +28,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".ConversationActivity" android:exported="false" />
+        <activity android:name=".AvatarActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".ModelManagerActivity" android:exported="false" />
+        <activity android:name=".SecurityActivity" android:exported="false" />
+        <activity android:name=".DeviceActivity" android:exported="false" />
+        <activity android:name=".TaskActivity" android:exported="false" />
+        <activity android:name=".RemoteActivity" android:exported="false" />
+        <activity android:name=".MemoryActivity" android:exported="false" />
+        <activity android:name=".VoiceActivity" android:exported="false" />
+        <receiver android:name=".TaskReceiver" android:exported="false" />
     </application>
 </manifest>

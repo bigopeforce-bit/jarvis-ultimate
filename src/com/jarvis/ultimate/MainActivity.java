@@ -7,121 +7,94 @@ import android.speech.RecognizerIntent;
 import android.speech.tts.TextToSpeech;
 import android.view.View;
 import android.widget.*;
-import android.opengl.GLSurfaceView;import java.util.*;
-import com.jarvis.ultimate.ai.AiClient;
-import com.jarvis.ultimate.ai.OfflineAi;import android.content.SharedPreferences;
+import java.util.*;
+
 public class MainActivity extends Activity implements TextToSpeech.OnInitListener {
 
     private TextToSpeech tts;
     private TextView statusText;
-    private EditText input;
-    private Button sendBtn;
-    private LinearLayout chatLog;
-    private AiClient ai = new AiClient();
-    private OfflineAi offline = new OfflineAi();    private SharedPreferences prefs;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
         tts = new TextToSpeech(this, this);
-        prefs = getSharedPreferences("jarvis", MODE_PRIVATE);
-        ai.setApiKey(prefs.getString("apikey",""));
-        offline.setModelPath(prefs.getString("modelpath",""));        statusText = new TextView(this);
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(16,16,16,16);
+        root.setBackgroundColor(0xFF0A0E1A);
+
+        TextView title = new TextView(this);
+        title.setText("JARVIS ULTIMATE");
+        title.setTextColor(0xFF00E5FF);
+        title.setTextSize(28);
+        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        title.setGravity(android.view.Gravity.CENTER);
+        root.addView(title);
+
+        statusText = new TextView(this);
         statusText.setText("JARVIS online. How may I assist you, Sir?");
         statusText.setTextColor(0xFF00E5FF);
-        statusText.setPadding(16,16,16,16);
+        statusText.setTextSize(16);
+        statusText.setGravity(android.view.Gravity.CENTER);
+        statusText.setPadding(0,8,0,16);
+        root.addView(statusText);
 
-        input = new EditText(this);
-        input.setHint("Ask JARVIS anything...");
-        input.setTextColor(0xFFE0F7FA);
-
-        sendBtn = new Button(this);
-        sendBtn.setText("Send");
-
-        chatLog = new LinearLayout(this);
-        chatLog.setOrientation(LinearLayout.VERTICAL);
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(chatLog);
-
-        LinearLayout root = (LinearLayout) findViewById(R.id.container).getParent();
-        // build chat view into container
-        FrameLayout container = findViewById(R.id.container);
-        LinearLayout chatView = new LinearLayout(this);
-        chatView.setOrientation(LinearLayout.VERTICAL);
-        chatView.addView(statusText);
-        chatView.addView(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
-        LinearLayout inputRow = new LinearLayout(this);
-        inputRow.setOrientation(LinearLayout.HORIZONTAL);
-        inputRow.addView(input, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        inputRow.addView(sendBtn);
-        chatView.addView(inputRow);
-        container.addView(chatView);
-
-        sendBtn.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                final String q = input.getText().toString().trim();
-                if (q.isEmpty()) return;
-                addChat("You", q);
-                input.setText("");
-                new Thread(new Runnable(){
-                    public void run(){
-                        String reply;
-                        try {
-                            List<String[]> hist = new ArrayList<String[]>();
-                            hist.add(new String[]{"user", q});
-                            reply = ai.chat(hist);
-                        } catch (Exception e1) {
-                            try {
-                                if (offline.isReady()) reply = offline.infer(q);
-                                else throw e1;
-                            } catch (Exception e2) {
-                                reply = respond(q) + " (no AI: " + e2.getMessage() + ")";
-                            }
-                        }                        final String r = reply;
-                        runOnUiThread(new Runnable(){ public void run(){ addChat("JARVIS", r); speak(r); }});
-                    }
-                }).start();
-            }
+        // Dashboard buttons
+        addButton(root, "AI Conversation", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, ConversationActivity.class)); }
+        });
+        addButton(root, "3D Avatar", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, AvatarActivity.class)); }
+        });
+        addButton(root, "Voice Assistant", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, VoiceActivity.class)); }
+        });
+        addButton(root, "Device Control", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, DeviceActivity.class)); }
+        });
+        addButton(root, "Task Manager", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, TaskActivity.class)); }
+        });
+        addButton(root, "Memory Centre", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, MemoryActivity.class)); }
+        });
+        addButton(root, "Model Manager", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, ModelManagerActivity.class)); }
+        });
+        addButton(root, "Security Centre", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, SecurityActivity.class)); }
+        });
+        addButton(root, "Remote Connection", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, RemoteActivity.class)); }
+        });
+        addButton(root, "Settings", new View.OnClickListener(){
+            public void onClick(View v){ startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }
         });
 
-        findViewById(R.id.btnChat).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showTab("chat");}});
-        findViewById(R.id.btnVoice).setOnClickListener(new View.OnClickListener(){public void onClick(View v){startVoice();}});
-        findViewById(R.id.btnDevice).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showDevice();}});
-        findViewById(R.id.btnMemory).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showMemory();}});
-        findViewById(R.id.btnTasks).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showTasks();}});
-        findViewById(R.id.btnSecurity).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showSecurity();}});
-        findViewById(R.id.btnAvatar).setOnClickListener(new View.OnClickListener(){public void onClick(View v){showAvatar();}});
-        findViewById(R.id.btnSettings).setOnClickListener(new View.OnClickListener(){public void onClick(View v){ startActivity(new Intent(MainActivity.this, SettingsActivity.class)); }});
-    }
-    private void addChat(String who, String msg) {
-        TextView t = new TextView(this);
-        t.setText(who + ": " + msg);
-        t.setTextColor(who.equals("JARVIS") ? 0xFF00E5FF : 0xFFE0F7FA);
-        t.setPadding(8,4,8,4);
-        chatLog.addView(t);
+        Button voiceBtn = new Button(this);
+        voiceBtn.setText("Tap to Talk");
+        voiceBtn.setTextColor(0xFF00E5FF);
+        voiceBtn.setOnClickListener(new View.OnClickListener(){
+            public void onClick(View v){
+                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
+                i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
+                i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to JARVIS");
+                startActivityForResult(i, 100);
+            }
+        });
+        root.addView(voiceBtn);
+
+        setContentView(root);
     }
 
-    private String respond(String q) {
-        String l = q.toLowerCase();
-        if (l.contains("hello") || l.contains("hi")) return "Good day, Sir. JARVIS online and ready.";
-        if (l.contains("time")) return "Current time: " + new Date().toString();
-        if (l.contains("battery")) return "Battery monitoring active. Check Device tab for details.";
-        if (l.contains("memory")) return "Persistent memory system online. Use Memory tab.";
-        if (l.contains("task")) return "Task engine ready. Use Tasks tab to manage.";
-        if (l.contains("security")) return "Security centre active. All systems nominal.";
-        if (l.contains("voice")) return "Voice intelligence online. Tap Voice to speak.";
-        return "I understand: \"" + q + "\". Processing with JARVIS intelligence core.";
-    }
-
-    private void speak(String text) {
-        if (tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jarvis");
-    }
-
-    private void startVoice() {
-        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-        i.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-        i.putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to JARVIS");
-        startActivityForResult(i, 100);
+    private void addButton(LinearLayout parent, String label, View.OnClickListener listener){
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextColor(0xFFE0F7FA);
+        b.setBackgroundColor(0xFF111827);
+        b.setOnClickListener(listener);
+        parent.addView(b);
     }
 
     @Override
@@ -130,44 +103,16 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
         if (req == 100 && res == RESULT_OK && data != null) {
             ArrayList<String> r = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
             if (r != null && !r.isEmpty()) {
-                input.setText(r.get(0));
-                sendBtn.performClick();
+                statusText.setText("Heard: " + r.get(0));
+                if (tts != null) tts.speak("I heard: " + r.get(0), TextToSpeech.QUEUE_FLUSH, null, "jarvis");
             }
         }
     }
 
-    private void showTab(String t) { statusText.setText("Tab: " + t); }
-
-    private void showDevice() {
-        StringBuilder sb = new StringBuilder("Device Status:\n");
-        sb.append("Model: ").append(android.os.Build.MODEL).append("\n");
-        sb.append("Android: ").append(android.os.Build.VERSION.RELEASE).append("\n");
-        sb.append("SDK: ").append(android.os.Build.VERSION.SDK_INT).append("\n");
-        Toast.makeText(this, sb.toString(), Toast.LENGTH_LONG).show();
-    }
-
-    private void showMemory() {
-        Toast.makeText(this, "Memory centre: persistent storage active.", Toast.LENGTH_SHORT).show();
-    }
-
-    private void showTasks() {
-        Toast.makeText(this, "Task engine: ready for autonomous tasks.", Toast.LENGTH_SHORT).show();
-    }
-
-    private void showSecurity() {
-        Toast.makeText(this, "Security centre: all systems secure.", Toast.LENGTH_SHORT).show();
-    }
-    private void showAvatar() {
-        FrameLayout container = findViewById(R.id.container);
-        container.removeAllViews();
-        GLSurfaceView gl = new GLSurfaceView(this);
-        gl.setRenderer(new AvatarRenderer());
-        container.addView(gl);
-    }
     @Override
     public void onInit(int status) {
         if (status == TextToSpeech.SUCCESS) {
-            tts.setLanguage(Locale.US);
+            tts.setLanguage(java.util.Locale.US);
         }
     }
 

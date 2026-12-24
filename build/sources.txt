@@ -8,4 +8,17 @@ src/com/jarvis/ultimate/AvatarRenderer.java
 src/com/jarvis/ultimate/TaskEngine.java
 src/com/jarvis/ultimate/TaskReceiver.java
 src/com/jarvis/ultimate/SettingsActivity.java
+src/com/jarvis/ultimate/MemorySystem.java
+src/com/jarvis/ultimate/SecurityCentre.java
+src/com/jarvis/ultimate/RemoteBackend.java
+src/com/jarvis/ultimate/DeviceControl.java
+src/com/jarvis/ultimate/ConversationActivity.java
+src/com/jarvis/ultimate/AvatarActivity.java
+src/com/jarvis/ultimate/ModelManagerActivity.java
+src/com/jarvis/ultimate/SecurityActivity.java
+src/com/jarvis/ultimate/DeviceActivity.java
+src/com/jarvis/ultimate/TaskActivity.java
+src/com/jarvis/ultimate/RemoteActivity.java
+src/com/jarvis/ultimate/MemoryActivity.java
+src/com/jarvis/ultimate/VoiceActivity.java
 build/gen/com/jarvis/ultimate/R.java
